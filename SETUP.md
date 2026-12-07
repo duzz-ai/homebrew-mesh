@@ -13,6 +13,7 @@ brew install duzz-ai/mesh/duzz-mesh
 ```
 
 If `brew` is missing, tell the user to install Homebrew from https://brew.sh and stop.
+If Duzz Mesh is already installed, run `brew upgrade duzz-ai/mesh/duzz-mesh` instead (not `brew reinstall`).
 
 ## 3. Check what's missing
 
@@ -25,6 +26,8 @@ It prints a checklist. Each `✗` line has a `fix:` command. Run each fix yourse
 - If a fix says it downloads several GB (the iOS runtime), tell the user the size and ask first.
 
 ## 4. Connect Mesh to this agent
+
+First check if you already have it (Claude Code: `claude mcp get mesh`; Cursor: a `mesh` entry in `~/.cursor/mcp.json`). If you do, skip this step, and ignore `setup`'s lines about other agents.
 
 At the end, `duzz-mesh setup` prints the command for each agent on this Mac ("Add it yourself any time"). Run the one for the agent you are:
 - Claude Code: `claude mcp add --scope user mesh -- duzz-mesh mcp` (use the full path `setup` printed)
