@@ -1,6 +1,6 @@
 # Duzz Mesh: this Mac as a device farm for coding agents.
-# Rendered by services/edge-host/scripts/mesh_formula.sh (https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.15/duzz-mesh-2026.12.08.15-arm64.tar.gz, 495d1302ca3acffb3702b4976a3adb4335e6c20e37e24a89385f2b1caaf88f08, 2026.12.08.15,
-# https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.15, arm64_sequoia, 9d3734b4850caca3355bf59413377ee5faccd8654eefc65d75297cc1c461f0c0).
+# Rendered by services/edge-host/scripts/mesh_formula.sh (https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.19/duzz-mesh-2026.12.08.19-arm64.tar.gz, cd9d470a76c6a12e8da959795fcf2e5b12f02528ed120fcad5393c0f7882a40d, 2026.12.08.19,
+# https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.19, arm64_sequoia, 184276e3b47c94c91b65be0cac55a4affc17857196f338b9ff0d176e34f62dca).
 #
 # A formula POURED FROM A BOTTLE (scripts/mesh_bottle.sh): a formula built from source needs
 # the Command Line Tools, and a cask's download is quarantined, so Gatekeeper kills the
@@ -8,13 +8,13 @@
 class DuzzMesh < Formula
   desc "Your Mac as a device farm for coding agents: simulators, live streams, an MCP"
   homepage "https://duzz.ai"
-  url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.15/duzz-mesh-2026.12.08.15-arm64.tar.gz"
-  version "2026.12.08.15"
-  sha256 "495d1302ca3acffb3702b4976a3adb4335e6c20e37e24a89385f2b1caaf88f08"
+  url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.19/duzz-mesh-2026.12.08.19-arm64.tar.gz"
+  version "2026.12.08.19"
+  sha256 "cd9d470a76c6a12e8da959795fcf2e5b12f02528ed120fcad5393c0f7882a40d"
 
   bottle do
-    root_url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.15"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "9d3734b4850caca3355bf59413377ee5faccd8654eefc65d75297cc1c461f0c0"
+    root_url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.19"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "184276e3b47c94c91b65be0cac55a4affc17857196f338b9ff0d176e34f62dca"
   end
 
   depends_on arch: :arm64
@@ -42,6 +42,10 @@ class DuzzMesh < Formula
 
       Android emulators and USB phones work as installed. iOS simulators also need
       Xcode from the App Store (open it once); without it Mesh runs Android only.
+
+      Mesh sends anonymous usage stats (never app names, device names, files or
+      logs). Turn off: `duzz-mesh telemetry off` or DO_NOT_TRACK=1. Details:
+      https://github.com/duzz-ai/homebrew-mesh/blob/main/TELEMETRY.md
     EOS
   end
 
