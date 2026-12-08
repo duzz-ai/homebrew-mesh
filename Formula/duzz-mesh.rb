@@ -1,6 +1,6 @@
 # Duzz Mesh: this Mac as a device farm for coding agents.
-# Rendered by services/edge-host/scripts/mesh_formula.sh (https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.07.20/duzz-mesh-2026.12.07.20-arm64.tar.gz, e47df4805ff66d2708b3a2ee5b58cdeee83fdcdb4e02e355cde7d6f05b47426c, 2026.12.07.20,
-# https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.07.20, arm64_sequoia, 1861f54d1712f72ce4b4f724823aefd74c697067437dba02d666ce8a81c688ef).
+# Rendered by services/edge-host/scripts/mesh_formula.sh (https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.10/duzz-mesh-2026.12.08.10-arm64.tar.gz, dfa2d9c554dfe492c5cb52e747190649ca093aff27cb6596637bbeee6a2549d2, 2026.12.08.10,
+# https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.10, arm64_sequoia, 3ca52b0c3275dfb525e3df35a13faa7cd8aa2b7be130f2c9bba7803ca464abf4).
 #
 # A formula POURED FROM A BOTTLE (scripts/mesh_bottle.sh): a formula built from source needs
 # the Command Line Tools, and a cask's download is quarantined, so Gatekeeper kills the
@@ -8,13 +8,13 @@
 class DuzzMesh < Formula
   desc "Your Mac as a device farm for coding agents: simulators, live streams, an MCP"
   homepage "https://duzz.ai"
-  url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.07.20/duzz-mesh-2026.12.07.20-arm64.tar.gz"
-  version "2026.12.07.20"
-  sha256 "e47df4805ff66d2708b3a2ee5b58cdeee83fdcdb4e02e355cde7d6f05b47426c"
+  url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.10/duzz-mesh-2026.12.08.10-arm64.tar.gz"
+  version "2026.12.08.10"
+  sha256 "dfa2d9c554dfe492c5cb52e747190649ca093aff27cb6596637bbeee6a2549d2"
 
   bottle do
-    root_url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.07.20"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1861f54d1712f72ce4b4f724823aefd74c697067437dba02d666ce8a81c688ef"
+    root_url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.10"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3ca52b0c3275dfb525e3df35a13faa7cd8aa2b7be130f2c9bba7803ca464abf4"
   end
 
   depends_on arch: :arm64
@@ -36,10 +36,12 @@ class DuzzMesh < Formula
 
   def caveats
     <<~EOS
-      Next, check this Mac and fix what's missing (Xcode, the iOS runtime, the service,
-      your coding agents):
+      Next, check this Mac and fix what's missing (the service, your coding agents):
 
         duzz-mesh setup
+
+      Android emulators and USB phones work as installed. iOS simulators also need
+      Xcode from the App Store (open it once); without it Mesh runs Android only.
     EOS
   end
 
