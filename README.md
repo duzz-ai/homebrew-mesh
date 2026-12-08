@@ -25,12 +25,16 @@ Manual: `brew install duzz-ai/mesh/duzz-mesh && duzz-mesh setup`. Needs an Apple
 | Real phones (iOS, Android) | ✓ over USB | ✓² |
 | iOS simulators (needs Xcode) | ✓ | |
 | Android emulators | ✓ | ✓ |
+| Pick device model + OS | | ✓ |
 | Screen | ✓ | ✓ |
 | Live video (H.264) | ✓ **60 fps** | ✓ **60 fps** |
 | UI tree | ✓ | ✓ |
 | Device log | ✓ | ✓ |
 | Audio | | ✓ |
 | Session replay | | ✓ |
+| Country / residential IP | | ✓ |
+| Simulated offline | | ✓ |
+| Network traffic recording | | ✓ |
 
 ¹ Free Duzz account (`duzz-mesh link`); devices use credits. Linking also lets your Macs reach each other through Duzz, with no network setup.
 
@@ -57,7 +61,7 @@ Manual: `brew install duzz-ai/mesh/duzz-mesh && duzz-mesh setup`. Needs an Apple
 | Crashes | Any app on the device, tagged by app, in the next `look` / `act` |
 | Cost | In `devices` / `acquire`: CPU, RAM, disk per device, how many more fit |
 
-On local devices your agent can still use its own tools (`xcrun simctl`, `adb`) alongside the MCP. Mesh doesn't lock it in.
+**Freestyle mode:** on local devices, your agent can keep driving them the way it does today without Mesh, with `xcrun simctl` and `adb`, alongside the MCP. Mesh doesn't lock it in.
 
 ## What stays on your Mac
 
