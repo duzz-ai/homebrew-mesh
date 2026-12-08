@@ -42,6 +42,7 @@ At the end, `duzz-mesh setup` prints the command for each agent on this Mac ("Ad
 Run `duzz-mesh status` and tell the user, in two or three lines:
 - which devices are ready (and, if iOS isn't, that installing Xcode adds iOS simulators),
 - that they can watch them live at http://127.0.0.1:47180/,
+- that Mesh sends anonymous usage stats (never their apps, device names, files or logs), and `duzz-mesh telemetry off` turns them off (`setup` printed this notice the first time; say it once),
 - that the Mesh tools load in a new session (Claude Code: start a new chat; Cursor: reload MCP in settings if the tools don't show).
 
 Then offer: "Want me to build and run your app on a device?"
