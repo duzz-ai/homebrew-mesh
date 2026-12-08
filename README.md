@@ -4,6 +4,10 @@ Devices for your coding agent, on your own Macs. Start with one Mac, grow into y
 
 **Agent-ready:** an MCP server built for your agent, not a dashboard. Works with Claude Code, Cursor, Codex and any MCP client.
 
+- **Scale:** start on one Mac, add more Macs or the Duzz cloud. Your agent uses the same MCP for all.
+- **Efficient:** few tokens per step. Batch actions in one `act`, crashes come in the answer, the UI tree only when asked.
+- **Zero setup:** one `brew install`. No Appium or WebDriverAgent to set up.
+
 ## Install
 
 Paste into Claude Code or Cursor:
@@ -12,24 +16,25 @@ Paste into Claude Code or Cursor:
 Set up Duzz Mesh for me using https://raw.githubusercontent.com/duzz-ai/homebrew-mesh/main/SETUP.md
 ```
 
-Manual: `brew install duzz-ai/mesh/duzz-mesh && duzz-mesh setup`. Needs an Apple silicon Mac with Xcode.
+Manual: `brew install duzz-ai/mesh/duzz-mesh && duzz-mesh setup`. Needs an Apple silicon Mac; iOS simulators also need Xcode.
 
 ## What's supported
 
 | | Local (your Macs) | Remote (Duzz cloud)¹ |
 |---|---|---|
-| iOS simulators | ✓ | |
-| Other Macs on your mesh (LAN, VPN, SSH tunnel, public IP) | ✓ | |
-| Data streams: screen, UI tree, device log, live video, audio | ✓² | ✓ |
-| Android emulators | | ✓ |
-| Real phones (iOS, Android) | | ✓³ |
-| Session replay | not yet | ✓ |
+| Real phones (iOS, Android) | ✓ over USB | ✓² |
+| iOS simulators (needs Xcode) | ✓ | |
+| Android emulators | ✓ | ✓ |
+| Screen | ✓ | ✓ |
+| Live video (H.264) | ✓ **60 fps** | ✓ **60 fps** |
+| UI tree | ✓ | ✓ |
+| Device log | ✓ | ✓ |
+| Audio | | ✓ |
+| Session replay | | ✓ |
 
 ¹ Free Duzz account (`duzz-mesh link`); devices use credits. Linking also lets your Macs reach each other through Duzz, with no network setup.
 
-² Local audio is in progress.
-
-³ We re-sign your IPA for real iPhones, no signing setup needed.
+² We re-sign your IPA for real iPhones, no signing setup needed.
 
 ## Grow the mesh
 
