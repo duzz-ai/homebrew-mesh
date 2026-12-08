@@ -5,7 +5,7 @@ Devices for your coding agent, on your own Macs. Start with one Mac, grow into y
 **Agent-ready:** an MCP server built for your agent, not a dashboard. Works with Claude Code, Cursor, Codex and any MCP client.
 
 - **Scale:** start on one Mac, add more Macs or the Duzz cloud. Your agent uses the same MCP for all.
-- **Efficient:** few tokens per step. Batch actions in one `act`, crashes come in the answer, the UI tree only when asked.
+- **Efficient:** few tokens per step. Mesh structures the device's data (screen, UI tree, device log, crashes) so your agent acts on it directly, and it can batch actions in one `act`.
 - **Zero setup:** one `brew install`. No Appium or WebDriverAgent to set up.
 
 ## Install
@@ -42,11 +42,16 @@ Manual: `brew install duzz-ai/mesh/duzz-mesh && duzz-mesh setup`. Needs an Apple
 
 ## Grow the mesh
 
-| Where | Command |
-|---|---|
-| Mac with the devices (e.g. office) | `duzz-mesh share` (prints address + code) |
-| Any other Mac | `duzz-mesh join <address> <code>` |
-| Optional, both Macs | `duzz-mesh link` (find each other through Duzz) |
+| Step | How you scale | |
+|---|---|---|
+| 1. Start now | Simulators and emulators on your Mac | A 36 GB Mac runs about 4–5 iOS simulators (~5.5 GB RAM each) |
+| 2. Add phones | Plug in iPhones and Android phones over USB | |
+| 3. Add a Mac | Another Mac becomes your farm, and yours is only a client | Less RAM and CPU on your side. Reach it on your network, or from home and anywhere once linked |
+| 4. Share with your team | Teammates' agents use your Mac's devices | They join with your share code, on your network, VPN or Tailscale |
+| 5. Duzz cloud | Android emulators and real phones on demand | Free account, devices use credits |
+| 6. Your own cloud | Simulators and emulators in your GCP / AWS | Coming soon |
+
+Your agent uses the same MCP at every step. Commands: `duzz-mesh share` / `join` (steps 3–4), `duzz-mesh link` (steps 3 and 5).
 
 ## What your agent gets (MCP)
 
@@ -65,7 +70,7 @@ Manual: `brew install duzz-ai/mesh/duzz-mesh && duzz-mesh setup`. Needs an Apple
 
 ## What stays on your Mac
 
-All under `~/.duzz-mesh`. Nothing goes to Duzz unless you link this Mac.
+All under `~/.duzz-mesh`. Nothing goes to Duzz unless you link this Mac, except anonymous usage stats ([Telemetry](#telemetry)).
 
 | What | Kept |
 |---|---|
@@ -73,6 +78,25 @@ All under `~/.duzz-mesh`. Nothing goes to Duzz unless you link this Mac.
 | Device log + session files | While the device is held, deleted on release |
 | Session records | Local Postgres database |
 | Mesh service logs | `logs/`, until you delete them |
+
+## What goes to Duzz when you link
+
+| What | When |
+|---|---|
+| This Mac's name and a Mesh-only key | You link (`duzz-mesh link`) |
+| Credit balance checks | Linked, when your agent asks |
+| Your build (uploaded once per version) | You install on a cloud device |
+| Cloud Sessions: video, UI tree, device log, actions | Recorded at Duzz like any Duzz run, so you get replay |
+| Your shared Mac's name and share code, plus the traffic to it | Linked and sharing, so your other Macs reach it from anywhere |
+
+| | Local Session | Cloud Session |
+|---|---|---|
+| Video, logs, UI tree | On your Mac, deleted on release | Stored at Duzz, replayable |
+| Your build | Never leaves your Mac | Uploaded to Duzz |
+
+## Telemetry
+
+Mesh sends a few anonymous usage stats (version, macOS, device kinds, setup errors), never your apps, device names, files or logs. Turn off with `duzz-mesh telemetry off` or `DO_NOT_TRACK=1`. Everything it sends: [TELEMETRY.md](TELEMETRY.md).
 
 ## Use cases
 
