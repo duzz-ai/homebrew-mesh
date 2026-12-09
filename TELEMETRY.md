@@ -27,6 +27,7 @@ Every payload carries:
 | OS and major version | `macos`, `26` |
 | CPU | `arm64` |
 | Running in CI | `false` |
+| A Duzz teammate's Mac (sent only when true, to keep our own use out of the numbers) | `true` |
 
 And one or more of these events:
 
