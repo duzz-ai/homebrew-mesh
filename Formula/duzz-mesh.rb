@@ -1,6 +1,6 @@
 # Duzz Mesh: this Mac as a device farm for coding agents.
-# Rendered by services/edge-host/scripts/mesh_formula.sh (https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.28/duzz-mesh-2026.12.08.28-arm64.tar.gz, a99d75502513dd51d8ec82db60e8c6f681ea19aa86a12c8ceb8a040fcaa8a394, 2026.12.08.28,
-# https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.28, arm64_sequoia, 4e76515ef1119f1022ec59fa9ead60c05a8c0408407deebeb93c50f070ee130a).
+# Rendered by services/edge-host/scripts/mesh_formula.sh (https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.09.4/duzz-mesh-2026.12.09.4-arm64.tar.gz, 60e9296c659d9aad1dfb40308f82dbc53ea9b51929ee1383eb6cfe1ce576dc38, 2026.12.09.4,
+# https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.09.4, arm64_sequoia, eacbe9adaf26b15268eca361ac1fb3412e8e77148a370b8a599efe0e161ba5d7).
 #
 # A formula POURED FROM A BOTTLE (scripts/mesh_bottle.sh): a formula built from source needs
 # the Command Line Tools, and a cask's download is quarantined, so Gatekeeper kills the
@@ -8,13 +8,13 @@
 class DuzzMesh < Formula
   desc "Your Mac as a device farm for coding agents: simulators, live streams, an MCP"
   homepage "https://duzz.ai"
-  url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.28/duzz-mesh-2026.12.08.28-arm64.tar.gz"
-  version "2026.12.08.28"
-  sha256 "a99d75502513dd51d8ec82db60e8c6f681ea19aa86a12c8ceb8a040fcaa8a394"
+  url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.09.4/duzz-mesh-2026.12.09.4-arm64.tar.gz"
+  version "2026.12.09.4"
+  sha256 "60e9296c659d9aad1dfb40308f82dbc53ea9b51929ee1383eb6cfe1ce576dc38"
 
   bottle do
-    root_url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.08.28"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4e76515ef1119f1022ec59fa9ead60c05a8c0408407deebeb93c50f070ee130a"
+    root_url "https://github.com/duzz-ai/homebrew-mesh/releases/download/v2026.12.09.4"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "eacbe9adaf26b15268eca361ac1fb3412e8e77148a370b8a599efe0e161ba5d7"
   end
 
   depends_on arch: :arm64
