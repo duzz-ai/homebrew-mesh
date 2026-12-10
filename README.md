@@ -45,13 +45,13 @@ Manual: `brew install duzz-ai/mesh/duzz-mesh && duzz-mesh setup`. Needs an Apple
 | Step | How you scale | |
 |---|---|---|
 | 1. Start now | Simulators and emulators on your Mac | A 36 GB Mac runs about 4–5 iOS simulators (~5.5 GB RAM each) |
-| 2. Add phones | Plug in iPhones and Android phones over USB | |
+| 2. Add phones | Plug in iPhones and Android phones over USB, then `duzz-mesh phones add <serial>` | Mesh uses only the phones you add (or any, with `duzz-mesh config phones auto`) |
 | 3. Add a Mac | Another Mac becomes your farm, and yours is only a client | Less RAM and CPU on your side. Reach it on your network, or from home and anywhere once linked |
 | 4. Share with your team | Teammates' agents use your Mac's devices | They join with your share code, on your network, VPN or Tailscale |
 | 5. Duzz cloud | Android emulators and real phones on demand | Free account, devices use credits |
 | 6. Your own cloud | Simulators and emulators in your GCP / AWS | Coming soon |
 
-Your agent uses the same MCP at every step. Commands: `duzz-mesh share` / `join` (steps 3–4), `duzz-mesh link` (steps 3 and 5).
+Your agent uses the same MCP at every step. Commands: `duzz-mesh phones` (step 2), `duzz-mesh share` / `join` (steps 3–4), `duzz-mesh link` (steps 3 and 5).
 
 ## What your agent gets (MCP)
 
@@ -59,10 +59,11 @@ Your agent uses the same MCP at every step. Commands: `duzz-mesh share` / `join`
 |---|---|
 | Device | `devices`, `acquire` (fresh device), `release` (wiped) |
 | Your build | `install`, `launch` |
-| Screen | `look` screenshot; `watch` live video (all devices: http://127.0.0.1:47180/) |
+| Screen | `look` screenshot (≤1024 px, so games are driven from it: tap its x,y); `watch` live video (all devices: http://127.0.0.1:47180/) |
 | UI tree | `look` with `tree` |
 | Actions | `act`: tap, long press, swipe, type, home / back / enter, open URL (deep link), wait |
 | Device log | `logs` |
+| Device shell | `shell`: one `adb shell` / `simctl spawn` command on the Session's device |
 | Crashes | Any app on the device, tagged by app, in the next `look` / `act` |
 | Cost | In `devices` / `acquire`: CPU, RAM, disk per device, how many more fit |
 
