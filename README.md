@@ -36,7 +36,7 @@ Manual: `brew install duzz-ai/mesh/duzz-mesh && duzz-mesh setup`. Needs an Apple
 | Simulated offline | | ✓ |
 | Network traffic recording | | ✓ |
 
-¹ Free Duzz account (`duzz-mesh link`); devices use credits. Linking also lets your Macs reach each other through Duzz, with no network setup.
+¹ Free Duzz account (`duzz-mesh cloud link`); devices use credits. Linking also lets your Macs reach each other through Duzz, with no network setup.
 
 ² We re-sign your IPA for real iPhones, no signing setup needed.
 
@@ -45,13 +45,13 @@ Manual: `brew install duzz-ai/mesh/duzz-mesh && duzz-mesh setup`. Needs an Apple
 | Step | How you scale | |
 |---|---|---|
 | 1. Start now | Simulators and emulators on your Mac | A 36 GB Mac runs about 4–5 iOS simulators (~5.5 GB RAM each) |
-| 2. Add phones | Plug in iPhones and Android phones over USB, then `duzz-mesh phones add <serial>` | Mesh uses only the phones you add (or any, with `duzz-mesh config phones auto`) |
+| 2. Add phones | Plug in iPhones and Android phones over USB, then `duzz-mesh devices add <serial>` | Mesh uses only the phones you add (or any, with `duzz-mesh config phones auto`) |
 | 3. Add a Mac | Another Mac becomes your farm, and yours is only a client | Less RAM and CPU on your side. Reach it on your network, or from home and anywhere once linked |
 | 4. Share with your team | Teammates' agents use your Mac's devices | They join with your share code, on your network, VPN or Tailscale |
 | 5. Duzz cloud | Android emulators and real phones on demand | Free account, devices use credits |
 | 6. Your own cloud | Simulators and emulators in your GCP / AWS | Coming soon |
 
-Your agent uses the same MCP at every step. Commands: `duzz-mesh phones` (step 2), `duzz-mesh share` / `join` (steps 3–4), `duzz-mesh link` (steps 3 and 5).
+Your agent uses the same MCP at every step. Commands: `duzz-mesh devices` (step 2), `duzz-mesh edges share` / `edges join` (steps 3–4), `duzz-mesh cloud link` (steps 3 and 5).
 
 ## What your agent gets (MCP)
 
@@ -84,7 +84,7 @@ All under `~/.duzz-mesh`. Nothing goes to Duzz unless you link this Mac, except 
 
 | What | When |
 |---|---|
-| This Mac's name and a Mesh-only key | You link (`duzz-mesh link`) |
+| This Mac's name and a Mesh-only key | You link (`duzz-mesh cloud link`) |
 | Credit balance checks | Linked, when your agent asks |
 | Your build (uploaded once per version) | You install on a cloud device |
 | Cloud Sessions: video, UI tree, device log, actions | Recorded at Duzz like any Duzz run, so you get replay |
@@ -97,7 +97,7 @@ All under `~/.duzz-mesh`. Nothing goes to Duzz unless you link this Mac, except 
 
 ## Telemetry
 
-Mesh sends a few anonymous usage stats (version, macOS, device kinds, setup errors), never your apps, device names, files or logs. Turn off with `duzz-mesh telemetry off` or `DO_NOT_TRACK=1`. Everything it sends: [TELEMETRY.md](TELEMETRY.md).
+Mesh sends a few anonymous usage stats (version, macOS, device kinds, setup errors), never your apps, device names, files or logs. Turn off with `duzz-mesh config telemetry off` or `DO_NOT_TRACK=1`. Everything it sends: [TELEMETRY.md](TELEMETRY.md).
 
 ## Signed releases
 
