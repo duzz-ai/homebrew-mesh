@@ -2,7 +2,7 @@
 
 Devices for your coding agent, on your own Macs. Start with one Mac, grow into your own device farm.
 
-**Agent-ready:** an MCP server built for your agent, not a dashboard. Works with Claude Code, Cursor, Codex and any MCP client.
+**Agent-ready:** an MCP server built for your agent, not a dashboard. Works with Claude Code, Grok Build, Codex and any MCP client.
 
 - **Scale:** start on one Mac, add more Macs or the Duzz cloud. Your agent uses the same MCP for all.
 - **Efficient:** few tokens per step. Mesh structures the device's data (screen, UI tree, device log, crashes) so your agent acts on it directly, and it can batch actions in one `act`.
@@ -10,7 +10,7 @@ Devices for your coding agent, on your own Macs. Start with one Mac, grow into y
 
 ## Install
 
-Paste into Claude Code or Cursor:
+Paste into Claude Code or Grok Build:
 
 ```
 Set up Duzz Mesh for me using https://raw.githubusercontent.com/duzz-ai/homebrew-mesh/main/SETUP.md
@@ -97,6 +97,10 @@ All under `~/.duzz-mesh`. Nothing goes to Duzz unless you link this Mac, except 
 ## Telemetry
 
 Mesh sends a few anonymous usage stats (version, macOS, device kinds, setup errors), never your apps, device names, files or logs. Turn off with `duzz-mesh telemetry off` or `DO_NOT_TRACK=1`. Everything it sends: [TELEMETRY.md](TELEMETRY.md).
+
+## Signed releases
+
+Every release file is signed with [Sigstore](https://www.sigstore.dev) by Duzz's release workflow on GitHub (keyless: no Duzz server or key is involved, and each signature is in Sigstore's public log). Its signature is `FILE.sigstore.json` on the same Release. Check one: `cosign verify-blob --bundle FILE.sigstore.json --certificate-identity https://github.com/duzz-ai/duzz-beta/.github/workflows/mesh-release.yml@refs/heads/main --certificate-oidc-issuer https://token.actions.githubusercontent.com FILE`.
 
 ## Use cases
 
