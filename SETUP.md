@@ -30,11 +30,11 @@ It runs every check at once and prints a checklist: `✓` passes, `✗` blocks s
 
 ## 4. Connect Mesh to this agent
 
-First check if you already have it (Claude Code: `claude mcp get mesh`; Cursor: a `mesh` entry in `~/.cursor/mcp.json`). If you do, skip this step, and ignore `setup`'s lines about other agents.
+First check if you already have it (Claude Code: `claude mcp get mesh`; Grok Build: a `mesh` entry in `~/.cursor/mcp.json`). If you do, skip this step, and ignore `setup`'s lines about other agents.
 
 At the end, `duzz-mesh setup` prints the command for each agent on this Mac ("Add it yourself any time"). Run the one for the agent you are:
 - Claude Code: `claude mcp add --scope user mesh -- duzz-mesh mcp` (use the full path `setup` printed)
-- Cursor: add the `mesh` entry it prints to `~/.cursor/mcp.json`
+- Grok Build: add the `mesh` entry it prints to `~/.cursor/mcp.json`
 - Codex: `codex mcp add mesh -- duzz-mesh mcp`
 
 ## 5. Confirm and hand over
@@ -43,9 +43,13 @@ Run `duzz-mesh status` and tell the user, in two or three lines:
 - which devices are ready (and, if iOS isn't, that installing Xcode adds iOS simulators),
 - that they can watch them live at http://127.0.0.1:47180/,
 - that Mesh sends anonymous usage stats (never their apps, device names, files or logs), and `duzz-mesh telemetry off` turns them off (`setup` printed this notice the first time; say it once),
-- that the Mesh tools load in a new session (Claude Code: start a new chat; Cursor: reload MCP in settings if the tools don't show).
+- that the Mesh tools load in a new session (Claude Code: start a new chat; Grok Build: switch `mesh` off and on in Customize if the tools don't show).
 
 Then offer: "Want me to build and run your app on a device?"
+
+## Phones
+
+Mesh uses only the phones the user adds. If `acquire` answers `not_added`, ask the user whether Mesh may use that phone, then run the `duzz-mesh phones add <serial>` it names. After the first phone, it asks whether to use any phone plugged in from now on: pass that question to the user, and run `duzz-mesh config phones auto` only if they say yes. `duzz-mesh phones` lists every phone and whether Mesh uses it.
 
 ## Using Mesh
 
