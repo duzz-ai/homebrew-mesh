@@ -53,4 +53,4 @@ Mesh uses only the phones the user adds. If `acquire` answers `not_added`, ask t
 
 ## Using Mesh
 
-The tools: `devices`, `acquire`, `install`, `launch`, `look`, `act`, `logs`, `watch`, `release`. Release a device when you're done with it.
+The tools: `devices`, `acquire`, `install`, `launch`, `look`, `act`, `shell`, `logs`, `watch`, `release`. Games (Unity and other engines) have no UI tree: read `look`'s screenshot and tap its x,y. Release a device when you're done with it.
