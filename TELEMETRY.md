@@ -8,11 +8,11 @@ Any one of these turns it off:
 
 | How | |
 |---|---|
-| `duzz-mesh telemetry off` | Stays off until `duzz-mesh telemetry on` |
+| `duzz-mesh config telemetry off` | Stays off until `duzz-mesh config telemetry on` |
 | `DO_NOT_TRACK=1` | The [cross-tool convention](https://consoledonottrack.com). Once Mesh sees it, telemetry stays off (the Mesh service runs without your shell's variables) |
 | `DUZZ_MESH_NO_TELEMETRY=1` | Same, Mesh only |
 
-`duzz-mesh telemetry` shows whether it's on. `DUZZ_MESH_TELEMETRY_DEBUG=1` prints each payload to your terminal and sends nothing. `duzz-mesh telemetry reset` starts a new random install ID.
+`duzz-mesh config telemetry` shows whether it's on. `DUZZ_MESH_TELEMETRY_DEBUG=1` prints each payload to your terminal and sends nothing. `duzz-mesh config telemetry reset` starts a new random install ID.
 
 Nothing is sent before Mesh shows its notice once (the first `duzz-mesh` command). In CI, only the install is counted.
 
